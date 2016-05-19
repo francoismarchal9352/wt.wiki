@@ -1,7 +1,10 @@
-Le serveur mail permet l'envoi et la réception des mails. Le format des adresses estuser@domain.be (ex: kevin@wt9.ephec-ti.be)
-Fonctionnement: 1) All incoming mails destined to your server shall be received by Postfix (SMTP) and then handed over to Dovecot (LMTP) for storing in the Inbox. Incoming mail (From somewhere) -> Postfix (SMTP) -> Dovecot (LMTP) -> MailBox/Inbox
-2) All outgoing mails shall be send out by Postfix. But only from authenticated accounts. Outgoing mail (Thunderbird) -> Postfix (SMTP) -> Destination (SMTP) like gmail
-3) Dovecot shall provide IMAP/POP services to allow mail clients to read Inbox. Thunderbird <==> Dovecot (IMAP) <==> Inbox
+Le serveur mail permet l'envoi et la réception des mails. Le format des adresses estuser@domain.be (ex: kevin@wt9.ephec-ti.be)  
+Fonctionnement:   
+1) All incoming mails destined to your server shall be received by Postfix (SMTP) and then handed over to Dovecot (LMTP) for storing in the Inbox. Incoming mail (From somewhere) -> Postfix (SMTP) -> Dovecot (LMTP) -> MailBox/Inbox  
+2) All outgoing mails shall be send out by Postfix. But only from authenticated accounts. Outgoing mail (Thunderbird) -> Postfix (SMTP) -> Destination (SMTP) like gmail  
+3) Dovecot shall provide IMAP/POP services to allow mail clients to read Inbox. Thunderbird <==> Dovecot (IMAP) <==> Inbox  
+
+
 sudo docker run -d -ti --name=mail -h smtp.wt9.ephec-ti.be -p 25:25/tcp -p 110:110/tcp -p 143:143/tcp -p 465:465/tcp -p 587:587/tcp -p 993:993/tcp -p 995:995/tcp -v /wt/mail/postfix/:/etc/postfix -v /wt/mail/dovecot/:/etc/dovecot debian /bin/bash
 sudo docker attach mail
 apt-get update apt-get install man nano postfix ==> Internet Site ==> wt9.ephec-ti.be nano /etc/postfix/main.cf ==> Ajouter la ligne "home_mailbox = Maildir/" ==> Commenter la ligne "mailbox_command = procmail -a "$EXTENSION"" si présente. service postfix restart adduser kevin apt-get install mailx echo "Le contenu du mail" | mail -s "ceci est le sujet" kevin@wt9.ephec-ti.be ls /home/kevin ==> On peut voir que le dossier Maildir a été créé par la réception du mail. ==> Le mail se trouve dans /home/kevin/Maildir/new/ apt-get install dovecot-imapd ==>No (pas de certificat SSL) nano /etc/dovecot/conf.d/10-master.conf ==>Chercher la ligne "service auth {" et modifier ce qui suit "# Postfix smtp-auth" en: ... # Postfix smtp-auth unix_listener /var/spool/postfix/private/auth { mode = 0660 user=postfix group=postfix }
