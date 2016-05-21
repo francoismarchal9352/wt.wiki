@@ -5,13 +5,13 @@ Fonctionnement: 
 Incoming mail (From somewhere) -> Postfix (SMTP) -> Dovecot (LMTP) -> MailBox/Inbox  
 ----
 2. All outgoing mails shall be send out by Postfix. But only from authenticated accounts.  
-
+----
 Outgoing mail (Thunderbird) -> Postfix (SMTP) -> Destination (SMTP) like gmail  
-
+----
 3. Dovecot shall provide IMAP/POP services to allow mail clients to read Inbox.  
-
+----
 Thunderbird <==> Dovecot (IMAP) <==> Inbox  
-
+----
 
 sudo docker run -d -ti --name=mail -h smtp.wt9.ephec-ti.be -p 25:25/tcp -p 110:110/tcp -p 143:143/tcp -p 465:465/tcp -p 587:587/tcp -p 993:993/tcp -p 995:995/tcp -v /wt/mail/postfix/:/etc/postfix -v /wt/mail/dovecot/:/etc/dovecot debian /bin/bash
 sudo docker attach mail
