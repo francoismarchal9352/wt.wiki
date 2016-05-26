@@ -2,7 +2,7 @@ Commande pour executer le container Docker : sudo docker run --name asterisk -t 
 
 Paquet à installer sur le container : build-essential libxml2-dev, libncurses5-dev, linux-headers-uname -r libsqlite3-dev et libssl-dev
 
-Telechargement d'asterisk : wgethttp://downloads.asterisk.org/pub/telephony/asterisk/releases/asterisk-10.7.0.tar.gz
+Telechargement d'asterisk : wget http://downloads.asterisk.org/pub/telephony/asterisk/releases/asterisk-10.7.0.tar.gz
 
 installation des modules de langues et recompilation : tar xvzf asterisk-10.7.0.tar.gz cd asterik-asterisk-10.7.0 ./configure make menuselect
 
