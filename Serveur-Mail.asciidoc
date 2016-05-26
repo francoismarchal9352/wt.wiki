@@ -1,5 +1,6 @@
 Le serveur mail permet l'envoi et la réception des mails. Le format des adresses estuser@domain.be (ex: kevin@wt9.ephec-ti.be)  
 Fonctionnement:   
+
 1. All incoming mails destined to your server shall be received by Postfix (SMTP) and then handed over to Dovecot (LMTP) for storing in the Inbox.  
 ----
 Incoming mail (From somewhere) -> Postfix (SMTP) -> Dovecot (LMTP) -> MailBox/Inbox  
