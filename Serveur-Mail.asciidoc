@@ -1,6 +1,6 @@
 Le serveur mail permet l'envoi et la réception des mails. Le format des adresses est user@domain.be (ex: kevin@wt9.ephec-ti.be)  
 
-### Fonctionnement:   
+### Fonctionnement :   
 
 
 * Tous les mails entrants sont reçus par Postfix (SMTP) et sont ensuite passés à Dovecot (LMTP) pour le stockage dans la boite de réception.  
@@ -16,7 +16,7 @@ Outgoing mail (Thunderbird) -> Postfix (SMTP) -> Destination (SMTP) like gmail
 Thunderbird <==> Dovecot (IMAP) <==> Inbox  
 ----
 
-##### Création du container:  
+##### Création du container :  
 sudo docker run -d -ti --name=mail -h smtp.wt9.ephec-ti.be -p 25:25/tcp -p 110:110/tcp -p 143:143/tcp -p 465:465/tcp -p 587:587/tcp -p 993:993/tcp -p 995:995/tcp -v /wt/mail/postfix/:/etc/postfix -v /wt/mail/dovecot/:/etc/dovecot debian /bin/bash  
 
 Une fois attaché au container,  
@@ -26,15 +26,39 @@ apt-get install man nano postfix ==> Internet Site  ==> wt9.ephec-ti.be 
 ### Postfix
 
 ##### Configuration de main.cf
-- À la ligne `mydestination = $myhostname localhost.$mydomain localhost $mydomain`
-retirer l'entrée "$mydomain".
 
-- Vérifier qu'il n'y ait qu'une seule entrée dans le fichier pour ces paramètres:  
+- À la ligne `mydestination = $myhostname localhost.$mydomain localhost *$mydomain*`,
+***retirer*** l'entrée "$mydomain".
+
+- Vérifier qu'il n'y ait qu'une seule entrée dans le fichier pour ces paramètres :  
 * mydomain = wt9.ephec-ti.be
 * myorigin = $mydomain
 * myhostname = smtp.wt9.ephec-ti.be
 
-#####
+- Configuration du socket lmtp :  
+---- 
+# Handing off local delivery to Dovecot's LMTP
+virtual_transport = lmtp:unix:private/dovecot-lmtp
+----
+
+- Configuration SASL :  
+----
+#Enabling SMTP for authenticated users, and handing off authentication to Dovecot
+
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_auth_enable = yes
+
+smtpd_tls_auth_only = yes
+----
+
+- Ajout des virtual mailbox domains :  
+
+##### 
+
+
+
+
 #####
 #####
 #####
