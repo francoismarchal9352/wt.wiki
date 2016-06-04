@@ -51,6 +51,8 @@ Dans le menu qui s'affiche,
 * users.conf : pour la configuration des utilisateurs 
 * extensions.conf : pour la configuration du Dialplan 
 
+-> Fichiers disponible dans l'onglet code  <-
+
 ## Configuration un compte SIP à partir de n’importe quel client SIP. 
 ### Sous Windows et MacOSX : X-LITE 
 ### Sous Android : CSipSimple
