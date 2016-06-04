@@ -25,7 +25,7 @@ apt-get install man nano postfix ==> Internet Site  ==> wt9.ephec-ti.be 
 
 ### Postfix
 
-##### Configuration de main.cf
+#### Configuration de main.cf
 
 - À la ligne `mydestination = $myhostname localhost.$mydomain localhost *$mydomain*`,
 ***retirer*** l'entrée "$mydomain".
@@ -53,36 +53,230 @@ smtpd_tls_auth_only = yes
 ----
 
 - Ajout des virtual mailbox domains :  
+----
+#Virtual domains, users, and aliases
+virtual_mailbox_domains = /etc/postfix/virtual_mailbox_domains
+# virtual_mailbox_maps = /etc/postfix/virtual_mailbox_maps
+----
 
-##### 
+----
+# nano /etc/postfix/virtual_mailbox_domains
+----
+Entrer le(s) domaine(s), un par ligne de la façon suivante :  
+----
+wt9.ephec-ti.be OK
+----
+
+Ensuite, run la commande `postmap`sur le fichier. Cela créera un fichier nommé virtual_mailbox_domains.db qui sera utilisé par Postfix.
+----
+# postmap /etc/postfix/virtual_mailbox_domains
+----
+
+#### Configuration de master.cf - Activation de SMTPS et MSA 
+
+En plus de SMTP sur le port 25, il nous faut activer d'autres services. SMTPS opère sur le port 465 et MSA (Mail Submission Agent) sur le port 587. SMTP utilise l'authentification SSL/TLS et MSA utilise STARTTLS.  
+
+Trouver la section "submission" et "smtps" dans le fichier `/etc/postfix/master.cf` et décommenter les première lignes ***uniquement***. Le résultat devrait ressembler à ceci :  
+----
+...
+submission inet n       -       -       -       -       smtpd
+#  -o syslog_name=postfix/submission
+#  -o smtpd_tls_security_level=encrypt
+#  -o smtpd_sasl_auth_enable=yes
+#  -o smtpd_reject_unlisted_recipient=no
+#  -o smtpd_client_restrictions=$mua_client_restrictions
+#  -o smtpd_helo_restrictions=$mua_helo_restrictions
+#  -o smtpd_sender_restrictions=$mua_sender_restrictions
+#  -o smtpd_recipient_restrictions=permit_sasl_authenticated,reject
+#  -o milter_macro_daemon_name=ORIGINATING
+smtps     inet  n       -       -       -       -       smtpd
+#  -o syslog_name=postfix/smtps
+#  -o smtpd_tls_wrappermode=yes
+#  -o smtpd_sasl_auth_enable=yes
+#  -o smtpd_reject_unlisted_recipient=no
+#  -o smtpd_client_restrictions=$mua_client_restrictions
+#  -o smtpd_helo_restrictions=$mua_helo_restrictions
+#  -o smtpd_sender_restrictions=$mua_sender_restrictions
+#  -o smtpd_recipient_restrictions=permit_sasl_authenticated,reject
+#  -o milter_macro_daemon_name=ORIGINATING
+...
+----
+
+La ligne "submission" active le service MSA sur le port 587 et la ligne "smtps" démarre le service SMTP SSL-enabled sur le port 465.  
+Note: SMTPS est aujourd'hui http://en.wikipedia.org/wiki/SMTPS[déprécié] et n'est maintenu que par soucis de compatibilité avec des applications Microsoft qui ne supportent pas le STARTTLS.
+
+#### Redémarrer Postfix
+
+La configuration de Postfix est terminée. Pour redémarrer le service, utiliser la commande suivante :  
+----
+service postfix restart 
+----
+Si cela ne fonctionne pas, utiliser `service postfix reload` ou bien, pour être tout à fait sûr, `exit`, relancer le container et démarrer le service avec `service postfix start`.
+
+### Dovecot
+
+#### Installation
+***Il est impératif de créer des certificats durant l'installation pour que Dovecot puisse fonctionner***
+
+----
+apt-get install dovecot-core dovecot-imapd dovecot-pop3d dovecot-lmtpd
+----
+
+#### Configuration
+Tous les fichiers de config se trouvent dans le répertoire /etc/dovecot/conf.d/  
+
+#### Localisation des inbox - 10-mail.conf
+
+----
+#mail_location = mbox:~/mail:INBOX=/var/mail/%u
+mail_location = maildir:/var/mail/vhosts/%d/%n
+----
+
+Sauvegarder les modifications et créer le répertoire vhosts et le répertoire au nom de notre domaine :  
+----
+# mkdir /var/mail/vhosts/
+# mkdir /var/mail/vhosts/wt9.ephec-ti.be
+----
+
+#### Création d'un user pour la lecture des mails
+
+----
+$ groupadd -g 5000 vmail
+$ useradd -r -g vmail -u 5000 vmail -d /var/mail/vhosts -c "virtual mail user"
+$ chown -R vmail:vmail /var/mail/vhosts/
+----
+
+#### Activer les services IMAPS et POP3S - 10-master.conf
+
+Localiser et modifier comme suit le fichier de config :  
+IMAPS :  
+----
+service imap-login {
+  inet_listener imap {
+    #port = 143
+  }
+  inet_listener imaps {
+    port = 993
+    ssl = yes
+  }
+----
+
+POP3S :  
+----
+service pop3-login {
+  inet_listener pop3 {
+    #port = 110
+  }
+  inet_listener pop3s {
+    port = 995
+    ssl = yes
+  }
+}
+----
+
+#### Configurer le socket lmtp - 10-master.conf
+
+Localiser et modifier comme suit le fichier de config :  
+----
+service lmtp {
+  unix_listener /var/spool/postfix/private/dovecot-lmtp {
+    mode = 0600
+        user = postfix
+        group = postfix
+
+  }
+.....
+----
+
+#### Configure le socket d'authentification SASL
+
+Dans la section "service auth", ajouter/modifier en ceci :  
+----
+service auth {
+.....
+  # Postfix smtp-auth
+  unix_listener /var/spool/postfix/private/auth {
+    mode = 0666
+user=postfix
+group=postfix
+  }
+.....
+----
+
+#### Configurer l'authentification - 10-auth.conf
+Décommenter et set à "yes" pour désactiver l'authentification en clair.
+----
+disable_plaintext_auth = yes
+----
+Modifier aussi le paramètre "auth_mechanisms en ceci :  
+----
+auth_mechanisms = plain login
+----
+
+#### Définir les fichiers d'authentification
+
+Décommenter la ligne `!include auth-passwdfile.conf.ext`
+----
+#!include auth-system.conf.ext
+#!include auth-sql.conf.ext   
+#!include auth-ldap.conf.ext
+!include auth-passwdfile.conf.ext
+#!include auth-checkpassword.conf.ext
+#!include auth-vpopmail.conf.ext
+#!include auth-static.conf.ext
+----
+
+#### auth-passwdfile.conf.ext 
+Modifier le fichier "auth-passwdfile.conf.ext" et remplacer tout son contenu par ceci :  
+----
+passdb {
+  driver = passwd-file
+  args = scheme=PLAIN username_format=%u /etc/dovecot/dovecot-users
+}
+
+userdb {
+  driver = static
+#  args = username_format=%u /etc/dovecot/dovecot-users
+args = uid=vmail gid=vmail home=/var/mail/vhosts/%d/%n
+
+  # Default fields that can be overridden by passwd-file
+  #default_fields = quota_rule=*:storage=1G
+
+  # Override fields from passwd-file
+  #override_fields = home=/home/virtual/%u
+}
+----
+
+#### Configurer les comptes utilisateurs
+Créer le fichier /etc/dovecot/**dovecot-users** et y inscrire la liste des utilisateurs sous le format suivant :  
+----
+someone@example.com:{plain}abc123
+joe@mysite.com:{MD5-CRYPT}$1$JdyRMcO6$qUwKZT40EVp/oIpVfAEXF1
+----
+Pour la génération de passwords chiffrés (MD5-CRYPT), utiliser la commande suivante et copier le résultat dans dovecot-users :  
+----
+# doveadm pw -s MD5-CRYPT
+Enter new password: 
+Retype new password: 
+{MD5-CRYPT}$1$JdyRMcO6$qUwKZT40EVp/oIpVfAEXF1
+----
+Note: les passwords en clair ont étés désactivés, il est donc impératif d'utiliser ici des passwords chiffrés.  
+
+#### Activer SSL dans Dovecot - 10-ssl.conf
+
+----
+# SSL/TLS support: yes, no, required. <doc/wiki/SSL.txt>
+ssl = required
+----
+Note: peut aussi être set à "yes" pour ne pas nécessiter obligatoirement une authentification SSL.
+
+S'assurer que les lignes `ssl_cert` et `ssl_key` pointent vers les chemins adéquats. (bon par défaut mais à vérifier).  
+Note: Il s'agit là des certificats créés lors de l'installation de Dovecot.  
 
 
 
 
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
-#####
+
+
+
+Source: http://www.binarytides.com/install-postfix-dovecot-debian/
