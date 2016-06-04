@@ -272,10 +272,19 @@ Note: peut aussi être set à "yes" pour ne pas nécessiter obligatoirement une 
 
 S'assurer que les lignes `ssl_cert` et `ssl_key` pointent vers les chemins adéquats. (bon par défaut mais à vérifier).  
 Note: Il s'agit là des certificats créés lors de l'installation de Dovecot.  
+----
+ssl_cert = </etc/dovecot/dovecot.pem
+ssl_key = </etc/dovecot/private/dovecot.pem
+----
 
+#### Redémarrer Dovecot
+Si la commande `service dovecot restart` le fonctionne pas et Dovecot n'est pas reconnu comme un service ***http://2.bp.blogspot.com/-arHl8ll7Ah4/Uggz5L0J9DI/AAAAAAAAQZY/ZWrbu4rcVPE/s1600/dontpanic_large.jpg.pagespeed.ce.JCo_QH5LeR.jpg[pas de panique]***, c'est simplement parce que Dovecot est reconnu comme un daemon. Utiliser alors la commande `dovecot reload` ou, pour être sûr, `exit`, redémarrer le container et démarrer Dovecot avec la simple comment `dovecot` sans oublier de démarrer également Postfix !
 
+### Terminé !
+La configuration du serveur mail est maintenant terminée !  
+Pour plus d'information, se référer à la source, plus complète citée en bas de page.
 
-
+Ne pas oublier de redémarrer les services correspondant en cas de modification de fichier, ajout d'utilisateur ou  autre.  
 
 
 
