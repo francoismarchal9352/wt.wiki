@@ -9,8 +9,8 @@
 ## 2. mise en place du virtualHost et du HTTPS
 ### Dans /etc/apache2/site-available, créer un nouveau fichier ````owncloud.conf````
 
-````# Hôte virtuel qui écoute sur le port HTTPS 443````<br>
-````<VirtualHost *:443>````<br>
+````# Hôte virtuel qui écoute sur le port HTTPS 443<br>
+````<VirtualHost *:443><br>
 ````DocumentRoot /var/www/````<br>
 ````# Activation du mode SSL````<br>
 ````SSLEngine On ````<br>
