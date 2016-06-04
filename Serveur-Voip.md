@@ -8,7 +8,7 @@ sudo docker run --name asterisk -t -i -p 5060:5060/udp -p 5060:5060 -v /wt/aster
 `apt-get update && apt-get upgrade`
 
 ### Installation des paquets nécessaire à astérisk
-`apt-get install build-essential libxml2-dev libncurses5-dev linux-headers-`uname -r` libsqlite3-dev libssl-dev`
+`apt-get install build-essential libxml2-dev libncurses5-dev linux-headers- uname -r libsqlite3-dev libssl-dev`
 
 ### installation de wget
 `apt-get install wget`
@@ -63,86 +63,86 @@ Dans le menu qui s'affiche,
 
 ### Plan de numérotation
 
-[secretariat]
-exten => _1XX,1,Dial(SIP/${EXTEN},20)
-exten => _1XX,2,VoiceMail(${EXTEN}@secretariat)
-exten => _2XX,1,Dial(SIP/${EXTEN},20)
-exten => _2XX,2,VoiceMail(${EXTEN}@usine)
-exten => _3XX,1,Dial(SIP/${EXTEN},20)
-exten => _3XX,2,VoiceMail(${EXTEN}@compta)
-exten => 300,1,Dial(SIP/301&SIP/302,20)
-exten => 300,2,Hangup()
-exten => _4XX,1,Dial(SIP/${EXTEN},20)
-exten => _4XX,2,VoiceMail(${EXTEN}@commerce)
-exten => _5XX,1,Dial(SIP/${EXTEN},20)
-exten => _5XX,2,VoiceMail(${EXTEN}@direction)
+[secretariat]<br>
+exten => _1XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _1XX,2,VoiceMail(${EXTEN}@secretariat)<br>
+exten => _2XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _2XX,2,VoiceMail(${EXTEN}@usine)<br>
+exten => _3XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _3XX,2,VoiceMail(${EXTEN}@compta)<br>
+exten => 300,1,Dial(SIP/301&SIP/302,20)<br>
+exten => 300,2,Hangup()<br>
+exten => _4XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _4XX,2,VoiceMail(${EXTEN}@commerce)<br>
+exten => _5XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _5XX,2,VoiceMail(${EXTEN}@direction)<br>
 
-;Numéro de la boite vocale
-exten => 199,1,VoiceMailMain(${CALLERID(num)}@secretariat,s)
+;Numéro de la boite vocale<br>
+exten => 199,1,VoiceMailMain(${CALLERID(num)}@secretariat,s)<br>
 
 
 
-[usine]
-exten => _1XX,1,Dial(SIP/${EXTEN},20)
-exten => _1XX,2,VoiceMail(${EXTEN}@secretariat)
-exten => _2XX,1,Dial(SIP/${EXTEN},20)
-exten => _2XX,2,VoiceMail(${EXTEN}@usine)
-exten => _3XX,1,Dial(SIP/${EXTEN},20)
-exten => _3XX,2,VoiceMail(${EXTEN}@compta)
-exten => 300,1,Dial(SIP/301&SIP/302,20)
-exten => 300,2,Hangup()
-exten => _4XX,1,Dial(SIP/${EXTEN},20)
-exten => _4XX,2,VoiceMail(${EXTEN}@commerce)
-exten => _5XX,1,Dial(SIP/100,20)
-exten => _5XX,2,VoiceMail(${EXTEN}@direction)
+[usine]<br>
+exten => _1XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _1XX,2,VoiceMail(${EXTEN}@secretariat)<br>
+exten => _2XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _2XX,2,VoiceMail(${EXTEN}@usine)<br>
+exten => _3XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _3XX,2,VoiceMail(${EXTEN}@compta)<br>
+exten => 300,1,Dial(SIP/301&SIP/302,20)<br>
+exten => 300,2,Hangup()<br>
+exten => _4XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _4XX,2,VoiceMail(${EXTEN}@commerce)<br>
+exten => _5XX,1,Dial(SIP/100,20)<br>
+exten => _5XX,2,VoiceMail(${EXTEN}@direction)<br>
 
-;Numéro de la boite vocale
-exten => 299,1,VoiceMailMain(${CALLERID(num)}@usine,s)
+;Numéro de la boite vocale<br>
+exten => 299,1,VoiceMailMain(${CALLERID(num)}@usine,s)<br>
 
-[compta]
-exten => _1XX,1,Dial(SIP/${EXTEN},20)
-exten => _1XX,2,VoiceMail(${EXTEN}@secretariat)
-exten => _2XX,1,Dial(SIP/${EXTEN},20)
-exten => _2XX,2,VoiceMail(${EXTEN}@usine)
-exten => _3XX,1,Dial(SIP/${EXTEN},20)
-exten => _3XX,2,VoiceMail(${EXTEN}@compta)
-exten => _4XX,1,Dial(SIP/${EXTEN},20)
-exten => _4XX,2,VoiceMail(${EXTEN}@commerce)
+[compta]<br>
+exten => _1XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _1XX,2,VoiceMail(${EXTEN}@secretariat)<br>
+exten => _2XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _2XX,2,VoiceMail(${EXTEN}@usine)<br>
+exten => _3XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _3XX,2,VoiceMail(${EXTEN}@compta)<br>
+exten => _4XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _4XX,2,VoiceMail(${EXTEN}@commerce)<br>
 
-;Numéro de la boite vocale
-exten => 399,1,VoiceMailMain(${CALLERID(num)}@compta,s)
+;Numéro de la boite vocale<br>
+exten => 399,1,VoiceMailMain(${CALLERID(num)}@compta,s)<br>
 
-[commerce]
-exten => _1XX,1,Dial(SIP/${EXTEN},20)
-exten => _1XX,2,VoiceMail(${EXTEN}@secretariat)
-exten => _2XX,1,Dial(SIP/${EXTEN},20)
-exten => _2XX,2,VoiceMail(${EXTEN}@usine)
-exten => _3XX,1,Dial(SIP/${EXTEN},20)
-exten => _3XX,2,VoiceMail(${EXTEN}@compta)
-exten => 300,1,Dial(SIP/301&SIP/302,20)
-exten => 300,2,Hangup()
-exten => _4XX,1,Dial(SIP/${EXTEN},20)
-exten => _4XX,2,VoiceMail(${EXTEN}@commerce)
+[commerce]<br>
+exten => _1XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _1XX,2,VoiceMail(${EXTEN}@secretariat)<br>
+exten => _2XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _2XX,2,VoiceMail(${EXTEN}@usine)<br>
+exten => _3XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _3XX,2,VoiceMail(${EXTEN}@compta)<br>
+exten => 300,1,Dial(SIP/301&SIP/302,20)<br>
+exten => 300,2,Hangup()<br>
+exten => _4XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _4XX,2,VoiceMail(${EXTEN}@commerce)<br>
 
-;Numéro de la boite vocale
-exten => 499,1,VoiceMailMain(${CALLERID(num)}@commerce,s)
+;Numéro de la boite vocale<br>
+exten => 499,1,VoiceMailMain(${CALLERID(num)}@commerce,s)<br>
 
-[direction]
-exten => _1XX,1,Dial(SIP/${EXTEN},20)
-exten => _1XX,2,VoiceMail(${EXTEN}@secretariat)
-exten => _2XX,1,Dial(SIP/${EXTEN},20)
-exten => _2XX,2,VoiceMail(${EXTEN}@usine)
-exten => _3XX,1,Dial(SIP/${EXTEN},20)
-exten => _3XX,2,VoiceMail(${EXTEN}@compta)
-exten => 300,1,Dial(SIP/301&SIP/302,20)
-exten => 300,2,Hangup()
-exten => _4XX,1,Dial(SIP/${EXTEN},20)
-exten => _4XX,2,VoiceMail(${EXTEN}@commerce)
-exten => _5XX,1,Dial(SIP/${EXTEN},20)
-exten => _5XX,2,VoiceMail(${EXTEN}@direction)
+[direction]<br>
+exten => _1XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _1XX,2,VoiceMail(${EXTEN}@secretariat)<br>
+exten => _2XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _2XX,2,VoiceMail(${EXTEN}@usine)<br>
+exten => _3XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _3XX,2,VoiceMail(${EXTEN}@compta)<br>
+exten => 300,1,Dial(SIP/301&SIP/302,20)<br>
+exten => 300,2,Hangup()<br>
+exten => _4XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _4XX,2,VoiceMail(${EXTEN}@commerce)<br>
+exten => _5XX,1,Dial(SIP/${EXTEN},20)<br>
+exten => _5XX,2,VoiceMail(${EXTEN}@direction)<br>
 
-;Numéro de la boite vocale
-exten => 599,1,VoiceMailMain(${CALLERID(num)}@direction,s)
+;Numéro de la boite vocale<br>
+exten => 599,1,VoiceMailMain(${CALLERID(num)}@direction,s)<br>
 
 ### LEGENDE
 
