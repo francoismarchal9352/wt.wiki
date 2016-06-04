@@ -1,5 +1,8 @@
 # Solution basée sur le  cloud avec un serveur Owncloud (webdav)
 
+## 0. Création du container Docker 
+`sudo docker run --name sharecloud -ti -p 80:80 -p 443:443 -v /wt/sharecloud/config/:/etc/apache2/ -v /wt/sharecloud/html/:/var/www/ ubuntu`
+
 ## 1. installation d'apache2, les modules complémentaires et mariadb 
 
 `apt-get install apache2 mariadb-server libapache2-mod-php5`<br>
