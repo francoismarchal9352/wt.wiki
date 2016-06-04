@@ -1,7 +1,7 @@
 # Solution basée sur un serveur asterisk
 
 ## 0. Création du container Docker
-sudo docker run --name asterisk -t -i -p 5060:5060/udp -p 5060:5060 -v /wt/asterisk/config/:/etc/asterisk/ -v /wt/asterisk/voicemail/:/var/spool/asterisk/voicemail/ ubuntu
+`sudo docker run --name asterisk -t -i -p 5060:5060/udp -p 5060:5060 -v /wt/asterisk/config/:/etc/asterisk/ -v /wt/asterisk/voicemail/:/var/spool/asterisk/voicemail/ ubuntu`
 
 ## 1. Préparation 
 ### Mise à jour du système et des paquets installés
