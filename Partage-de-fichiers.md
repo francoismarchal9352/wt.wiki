@@ -7,16 +7,18 @@
 `apt-get install php5-intl php5-mcrypt php5-imagick`<br>
 
 ## 2. mise en place du virtualHost et du HTTPS
-### Dans /etc/apache2/site-available, créer un nouveau fichier ````owncloud.conf````
+### Dans /etc/apache2/site-available, créer un nouveau fichier `owncloud.conf`
 
-````# Hôte virtuel qui écoute sur le port HTTPS 443````<br>
-````<VirtualHost *:443>````<br>
-````DocumentRoot /var/www/````<br>
-````# Activation du mode SSL````<br>
-````SSLEngine On ````<br>
-````SSLOptions +FakeBasicAuth +ExportCertData +StrictRequire````<br>
-````# On indique ou est le certificat````<br>
-````SSLCertificateFile /etc/ssl/certs/owncloud.crt````<br>
-````SSLCertificateKeyFile /etc/ssl/private/owncloud.key````<br>
-</VirtualHost>
+`# Hôte virtuel qui écoute sur le port HTTPS 443`<br>
+`<VirtualHost *:443>`<br>
+`DocumentRoot /var/www/`<br>
+`# Activation du mode SSL`<br>
+`SSLEngine On `<br>
+`SSLOptions +FakeBasicAuth +ExportCertData +StrictRequire`<br>
+`# On indique ou est le certificat`<br>
+`SSLCertificateFile /etc/ssl/certs/owncloud.crt`<br>
+`SSLCertificateKeyFile /etc/ssl/private/owncloud.key`<br>
+`</VirtualHost>`<br>
+
+
 
