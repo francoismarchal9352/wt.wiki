@@ -1,0 +1,10 @@
+- installer apache2
+- installer les modules complémentaires
+- intaller mariadb
+- mettre en place le virtualHost 
+- mettre en place le https 
+- télécharger l'archive de owncloud sur le site officiel
+- extraire l'archive
+- déplacer le dossier extrait dans /var/www/owncloud
+- naviguer sur l'adresse de votre site
+- suivre les étapes de configuration 
