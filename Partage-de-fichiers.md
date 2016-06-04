@@ -20,5 +20,12 @@
 `SSLCertificateKeyFile /etc/ssl/private/owncloud.key`<br>
 `</VirtualHost>`<br>
 
+### Activation du SSL
+`a2enmod ssl`
+
+### Activation du site
+`a2ensite owncloud.conf`
+
+
 
 
