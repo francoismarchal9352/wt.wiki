@@ -26,6 +26,11 @@
 ### Activation du site
 `a2ensite owncloud.conf`
 
-
-
+### Création du certificat auto-signé
+* Création d'un dossier pour les certificats : `cd /etc/apache2/ && mkdir CertOwncloud && cd CertOwncloud`
+* Génération de la clé : `openssl genrsa -out owncloud.key 1024`
+* Création des  .key  et  .csr  : `openssl req -new -key owncloud.key -out owncloud.csr`
+* Création du fichier de certificat : `openssl x509 -req -days 365 -in owncloud.csr -signkey owncloud.key -out owncloud.crt`
+* Copie de nos certificats à l'endroit où sont stockés les autres certificats : `cp owncloud.crt /etc/ssl/certs` & `cp owncloud.key /etc/ssl/private`
+* Redémarrer le service apache2 : `service apache2 restart`
 
