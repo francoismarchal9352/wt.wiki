@@ -9,24 +9,24 @@
 
 `apt-get update && apt-get upgrade`
 
-Installation de l'éditeur de texte "nano"
+###Installation de l'éditeur de texte "nano"
 
-apt-get install nano
+`apt-get install nano`
 
-2.Installation de Bind9
+##2.Installation de Bind9
 
-apt-get install Bind9
+`apt-get install Bind9`
 
-3.Configuration de Bind9
+##3.Configuration de Bind9
 
-Création du fichier de zone
-sudo nano /etc/bind/db.wt9.ephec-ti.be
+###Création du fichier de zone
+`sudo nano /etc/bind/db.wt9.ephec-ti.be`
 
-Création du fichier pour le reverse
-sudo nano /etc/bind/rev.wt9.ephec-ti.be
+###Création du fichier pour le reverse
+`sudo nano /etc/bind/rev.wt9.ephec-ti.be`
 
-Ajout de la zone et du reverse
+###Ajout de la zone et du reverse
 
-sudo nano /etc/bind/named.conf.local
+`sudo nano /etc/bind/named.conf.local`
 
 
