@@ -1,6 +1,6 @@
 ## Solution basée sur un serveur Bind9  
 
-0.Création du container Docker
+# 0.Création du container Docker
 
 sudo docker run --name bind -v /wt/bind9/config/:/etc/bind/ –p 53:53 --ti ubuntu
 
