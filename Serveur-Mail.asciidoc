@@ -284,8 +284,9 @@ Si la commande `service dovecot restart` le fonctionne pas et Dovecot n'est pas 
 La configuration du serveur mail est maintenant terminée !  
 Pour plus d'information, se référer à la source, plus complète citée en bas de page.
 
-Ne pas oublier de redémarrer les services correspondant en cas de modification de fichier, ajout d'utilisateur ou  autre.  
+Ne pas oublier de redémarrer les services correspondant en cas de modification de fichier, ajout d'utilisateur ou  coupure du serveur.  
 
+En complément, un bloqueur de spam tel que SpamAssassin est très intéressant, particulièrement dans le cadre professionnel : https://www.digitalocean.com/community/tutorials/how-to-install-and-setup-spamassassin-on-ubuntu-12-04
 
 
 Source: http://www.binarytides.com/install-postfix-dovecot-debian/
