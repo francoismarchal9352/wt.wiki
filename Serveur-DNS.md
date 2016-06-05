@@ -1,6 +1,36 @@
-Voici le fichier de zone du serveur DNS:
-Toutes les serveurs étant virtualisées sur la même machine physique
-; ; BIND data file for group 9 2TL2 Florian Massart and François Marchal ; $TTL 3h $ORIGIN wt9.ephec-ti.be.
-@ IN SOA bind.wt9.ephec-ti.be. admin.wt9.ephec-ti.be. ( 1 ; Serial 3h ; Refresh after 3 hours 1h ; Retry after 1 hour 1w ; Expire after 1 week 1h ) ; Negative caching TTL of 1 day ;
-@ IN NS bind.wt9.ephec-ti.be.
-bind IN A 51.255.40.147 intranet IN A 51.255.40.147 b2b IN A 51.255.40.147 www IN A 51.255.40.147
+Solution basée sur un serveur Bind9  
+
+0.Création du container Docker
+
+sudo docker run --name bind -v <chemin>  –p 53:53 --ti ubuntu
+
+1.Préparation
+Mise à jour du système et des paquets installés
+
+apt-get update && apt-get upgrade
+
+Installation de l'éditeur de texte "nano"
+
+apt-get install nano
+
+2.Installation de Bind9
+
+apt-get install Bind9
+
+3.Configuration de Bind9
+
+Création du fichier de zone
+
+Ajout de la zone et du reverse
+
+sudo nano /etc/bind/named.conf.local
+
+Script : 
+zone "wt9.ephec-ti.be." {
+       type master;
+       file "/etc/bind/db.wt9.ephec-ti.be";
+};
+
+Création du fichier pour le reverse
+
+sudo nano /etc/bind/rev.wt9.ephec-ti.be
