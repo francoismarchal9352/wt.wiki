@@ -1,13 +1,13 @@
-## Solution basée sur un serveur Bind9  
+# Solution basée sur un serveur Bind9  
 
-# 0.Création du container Docker
+## 0.Création du container Docker
 
-sudo docker run --name bind -v /wt/bind9/config/:/etc/bind/ –p 53:53 --ti ubuntu
+`sudo docker run --name bind -v /wt/bind9/config/:/etc/bind/ –p 53:53 --ti ubuntu`
 
-1.Préparation
-Mise à jour du système et des paquets installés
+##1.Préparation
+###Mise à jour du système et des paquets installés
 
-apt-get update && apt-get upgrade
+`apt-get update && apt-get upgrade`
 
 Installation de l'éditeur de texte "nano"
 
