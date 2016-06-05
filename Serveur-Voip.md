@@ -50,6 +50,7 @@ Dans le menu qui s'affiche,
 * sip.conf : pour la configuration général d’Asterisk 
 * users.conf : pour la configuration des utilisateurs 
 * extensions.conf : pour la configuration du Dialplan 
+* voicemail.conf : pour la configuration des boites vocales
 
 -> Fichiers disponible dans l'onglet code  <-
 
