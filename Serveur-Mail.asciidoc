@@ -17,13 +17,21 @@ Thunderbird <==> Dovecot (IMAP) <==> Inbox
 ----
 
 ##### Création du container :  
+----
 sudo docker run -d -ti --name=mail -h smtp.wt9.ephec-ti.be -p 25:25/tcp -p 110:110/tcp -p 143:143/tcp -p 465:465/tcp -p 587:587/tcp -p 993:993/tcp -p 995:995/tcp -v /wt/mail/postfix/:/etc/postfix -v /wt/mail/dovecot/:/etc/dovecot debian /bin/bash  
-
+----
 Une fois attaché au container,  
+----
 apt-get update  
-apt-get install man nano postfix ==> Internet Site  ==> wt9.ephec-ti.be   
+----
 
 ### Postfix
+Pour l'installation :  
+----
+apt-get install man nano postfix
+----
+***Attention***    
+Pendant l'installation, veiller à bien sélectionner `Internet Site ` et indiquer comme FQDN du mail server `wt9.ephec-ti.be `.
 
 #### Configuration de main.cf
 
