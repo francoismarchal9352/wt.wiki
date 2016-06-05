@@ -22,7 +22,7 @@
 ###Création du fichier de zone
 `sudo nano /etc/bind/db.wt9.ephec-ti.be`
 
-`$TTL    10800
+`$TTL    10800  
 $ORIGIN wt9.ephec-ti.be.
 
 @       IN      SOA     bind.wt9.ephec-ti.be. admin.wt9.ephec-ti.be. (
