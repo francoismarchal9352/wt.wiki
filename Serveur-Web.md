@@ -78,8 +78,28 @@ Script:
 `sudo mkdir –p  /var/www/intranet.wt9.ephec-ti.be/public_html`
 ###Création de la page du site 
 `sudo nano /var/www/intranet.wt9.ephec-ti.be/public_html/index.html`  
-
+  
 Editez index.html afin d'y mettre le code de votre page ensuite sauvegardez et fermez l'éditeur de texte
+###Création des fichiers de virtual hosting
+`sudo nano /etc/apache2/sites-available/intranet.wt9.ephec-ti.be.conf`  
+Script:  
+` ServerName intranet.wt9.ephec-ti.be
+
+        ServerAdmin admin@wt9.ephec-ti.be
+        DocumentRoot /var/www/intranet.wt9.ephec-ti.be/public_html
+
+
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+<Directory "/var/www/intranet.wt9.ephec-ti.be/public_html">
+    AllowOverride All
+    allow from all
+    Options -Indexes
+  </Directory>`
+
+
+
 
 ###Sécurisation de l'intranet
 `nano /var/www/intranet.wt9.ephec-ti.be/public_html/.htacess`
