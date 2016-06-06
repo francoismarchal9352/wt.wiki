@@ -15,11 +15,11 @@
 
 ##3.Configuration d'Apache2
 ###Création des répertoires qui serviront de structures à nos sites web
-`sudo mkdir –p  /var/www/www.wt9.ephec-ti.be/public_html`
+`sudo mkdir –p  /var/www/www.wt9.ephec-ti.be/public_html`  
 `sudo mkdir –p  /var/www/b2b.wt9.ephec-ti.be/public_html`
 
 ###Création de la page des sites
-`nano /var/www/www.wt9.ephec-ti.be/public_html/index.html`
+`nano /var/www/www.wt9.ephec-ti.be/public_html/index.html`  
 `nano /var/www/b2b.wt9.ephec-ti.be/public_html/index.html`  
  
 Editez index.html afin d'y mettre le code de votre page ensuite sauvegardez et fermez l'éditeur de texte
@@ -32,7 +32,7 @@ Script:
 Script: 
 
 ###Activation du virtual hosting
-`sudo a2ensite www.wt9.ephec-ti.be.conf`
+`sudo a2ensite www.wt9.ephec-ti.be.conf`  
 `sudo a2ensite b2b.wt9.ephec-ti.be.conf`
 
 ###Redémarrage du serveur
@@ -50,7 +50,7 @@ Script:
 `apt-get install nano`
 
 ##2.Installation d'Apache2 et de ses outils
-`sudo apt-get install apache2`
+`sudo apt-get install apache2`  
 `sudo apt-get install apache2-utils`
 
 ##3.Configuration d'Apache2
