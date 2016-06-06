@@ -26,7 +26,9 @@ Editez index.html afin d'y mettre le code de votre page ensuite sauvegardez et f
 
 ###Création des fichiers de virtual hosting
 `sudo nano /etc/apache2/sites-available/www.wt9.ephec-ti.be.conf`  
-Script:  `<VirtualHost *:80>
+  
+Script:  
+  `<VirtualHost *:80>
         ServerName www.wt9.ephec-ti.be
 
         ServerAdmin admin@wt9.ephec-ti.be
