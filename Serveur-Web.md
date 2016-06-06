@@ -108,3 +108,7 @@ Script:
 Deny from all  
 Allow from <ip address>  
 `
+###Activation du virtual hosting
+`sudo a2ensite intranet.wt9.ephec-ti.be.conf` 
+###Redémarrage du serveur
+`sudo service apache2 restart`
